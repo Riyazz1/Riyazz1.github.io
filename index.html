@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<title>XSS Test Page</title>
+
+<meta property="og:title" content="XSS Testing Page">
+<meta property="og:description" content="Testing parameter reflection">
+
+<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<div class="container">
+<h1>XSS Test Page</h1>
+
+<p>Payload from URL parameter:</p>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const payload = params.get("payload");
+
+if(payload){
+    document.getElementById("output").innerHTML = payload;
+}
+</script>
+
+</body>
+</html>
